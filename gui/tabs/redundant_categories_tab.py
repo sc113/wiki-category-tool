@@ -235,7 +235,7 @@ class RedundantCategoriesTab(QWidget):
         self.preview_btn.clicked.connect(self.preview_pairs)
         controls_row.addWidget(self.preview_btn)
 
-        self.start_btn = QPushButton(self._t('ui.cleanup.remove', 'Remove'))
+        self.start_btn = QPushButton()
         self.start_btn.setObjectName('sourceActionButton')
         self.start_btn.setEnabled(False)
         self.start_btn.clicked.connect(self.start_run)
@@ -259,6 +259,7 @@ class RedundantCategoriesTab(QWidget):
 
     def refresh_localized_texts(self):
         self.source_panel.refresh_localized_texts()
+        self.start_btn.setText(self._t('ui.cleanup.start', 'Run'))
         self.log_panel.refresh_localized_texts()
         self.pairs_file_row.refresh_localized_texts()
         self.pairs_file_row.caption.setText(self._t('ui.category_pairs_tsv', 'Category pairs (.tsv):'))

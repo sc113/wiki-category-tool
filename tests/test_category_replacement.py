@@ -159,6 +159,23 @@ class CategoryReplacementUiTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
+    def test_cleanup_run_label_follows_language_and_preserves_preview_state(self):
+        parent = QWidget()
+        parent._ui_lang = 'ru'
+        tab = RedundantCategoriesTab(parent)
+        self.assertEqual('Запустить', tab.start_btn.text())
+        self.assertFalse(tab.start_btn.isEnabled())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'pairs.tsv'
+            path.write_text('Precise\tBroad\n', encoding='utf-8-sig')
+            tab.categories_path_edit.setText(str(path))
+            tab.preview_btn.click()
+        for language, label in (('en', 'Run'), ('ru', 'Запустить')):
+            parent._ui_lang = language
+            tab.refresh_localized_texts()
+            self.assertEqual(label, tab.start_btn.text())
+            self.assertTrue(tab.start_btn.isEnabled())
+
     def test_counts_follow_lists_and_valid_preview(self):
         parent = QWidget()
         parent._ui_lang = 'ru'

@@ -13,7 +13,7 @@ from wiki_cat_tool.constants import APP_VERSION, APP_DISPLAY_VERSION, display_ap
 
 class UpdateCheckerTests(unittest.TestCase):
     def test_release_display_uses_canonical_names_for_legacy_tags(self):
-        self.assertEqual('2.2', APP_VERSION)
+        self.assertEqual('2.3', APP_VERSION)
         self.assertEqual(APP_VERSION, APP_DISPLAY_VERSION)
         self.assertEqual('2.1', display_app_version('v2.10'))
         self.assertEqual('2.1.1', display_app_version('v2.10.1'))
@@ -40,9 +40,9 @@ class UpdateCheckerTests(unittest.TestCase):
     def test_future_release_is_detected_and_same_release_is_skipped(self):
         response = Mock(status_code=200)
         with patch('wiki_cat_tool.core.update_checker.requests.get', return_value=response):
-            response.json.return_value = dict(tag_name='v2.2.1', html_url='https://example.org/2.2.1')
-            self.assertEqual(('2.2.1', 'https://example.org/2.2.1'), check_for_updates())
-            for tag in ('2.2', 'v2.2.0'):
+            response.json.return_value = dict(tag_name='v2.3.1', html_url='https://example.org/2.3.1')
+            self.assertEqual(('2.3.1', 'https://example.org/2.3.1'), check_for_updates())
+            for tag in ('2.2', '2.3', 'v2.3.0'):
                 with self.subTest(tag=tag):
                     response.json.return_value = dict(tag_name=tag, html_url=f'https://example.org/{tag}')
                     self.assertIsNone(check_for_updates())

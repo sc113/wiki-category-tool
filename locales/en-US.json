@@ -32,7 +32,7 @@
   "ui.source.compact_txt": "<b>TXT file</b>",
   "ui.source.compact_tsv": "<b>TSV map</b>",
   "ui.source.compact_tsv_members": "Source category members",
-  "ui.cleanup.remove": "Remove",
+  "ui.cleanup.start": "Run",
   "ui.source.fetch_map_tip": "Read the direct members of every category in the first TSV column and put the unique pages in the working list.",
   "ui.source.empty_first_column": "The first TSV column is empty.",
   "ui.source.map_reading": "Reading category {index}/{total}: {category}",

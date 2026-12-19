@@ -32,7 +32,7 @@
   "ui.source.compact_txt": "<b>Файл TXT</b>",
   "ui.source.compact_tsv": "<b>Карта TSV</b>",
   "ui.source.compact_tsv_members": "Включения исходных категорий",
-  "ui.cleanup.remove": "Удалить",
+  "ui.cleanup.start": "Запустить",
   "ui.source.fetch_map_tip": "Считать прямых участников каждой категории из первого столбца TSV и записать страницы в рабочий список без повторов.",
   "ui.source.empty_first_column": "Первый столбец TSV пуст.",
   "ui.source.map_reading": "Чтение категории {index}/{total}: {category}",

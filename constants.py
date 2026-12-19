@@ -12,7 +12,7 @@
 """
 
 # ===== Версия приложения и URL-адреса =====
-APP_VERSION = "2.2"
+APP_VERSION = "2.3"
 APP_DISPLAY_VERSION = APP_VERSION
 
 # Tags published before the switch to ordinary major.minor[.patch] versions.
