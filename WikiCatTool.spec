@@ -3,7 +3,8 @@ import os
 from PyInstaller.utils.hooks import collect_submodules
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('icon.ico', '.')]
+app_icon = 'icon.ico' if os.path.isfile('icon.ico') else None
+datas = [(app_icon, '.')] if app_icon else []
 # Включаем локали и ассеты в сборку (onefile/onedir),
 # чтобы в frozen-режиме не пропадали подписи и иконки интерфейса.
 for _src_dir, _dst_root in (('locales', 'locales'), ('assets', 'assets')):
@@ -100,5 +101,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon='icon.ico',
+    icon=app_icon,
 )
