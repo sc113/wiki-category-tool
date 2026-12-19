@@ -287,8 +287,9 @@ class MainWindow(QMainWindow):
             brand_layout.setSpacing(2)
         except Exception:
             pass
-        self.brand_title = QLabel('Wiki Category Tool')
+        self.brand_title = QLabel(self.windowTitle())
         self.brand_title.setObjectName('brandTitle')
+        self.brand_title.setProperty('_wct_skip_text_translation', True)
         self.brand_sub = QLabel('')
         self.brand_sub.setObjectName('brandSubtitle')
         self.brand_compact_icon = QLabel('')
@@ -1018,10 +1019,11 @@ class MainWindow(QMainWindow):
             for cls in (QLabel, QPushButton, QCheckBox, QToolButton):
                 for w in self.findChildren(cls):
                     try:
-                        txt = w.text()
-                        new_txt = self._translate_value(txt, target)
-                        if new_txt != txt:
-                            w.setText(new_txt)
+                        if not w.property('_wct_skip_text_translation'):
+                            txt = w.text()
+                            new_txt = self._translate_value(txt, target)
+                            if new_txt != txt:
+                                w.setText(new_txt)
                         tip = w.toolTip()
                         new_tip = self._translate_value(tip, target)
                         if new_tip != tip:

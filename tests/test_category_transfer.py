@@ -18,7 +18,7 @@ if str(PACKAGE_PARENT) not in sys.path:
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QDialogButtonBox, QPlainTextEdit, QWidget, QTabWidget
+from PySide6.QtWidgets import QApplication, QDialogButtonBox, QLabel, QPlainTextEdit, QWidget, QTabWidget
 import pywikibot
 
 from wiki_cat_tool.core.api_client import APIRequestError
@@ -1702,7 +1702,7 @@ class CategoryTransferUiTests(unittest.TestCase):
         self.assertFalse(sync._preview_ready)
         self.assertFalse(sync.start_btn.isEnabled())
 
-    def test_sidebar_groups_transfer_pages_and_preserves_the_sync_page(self):
+    def _sidebar_window(self):
         from wiki_cat_tool.gui.main_window import MainWindow
         old_style = self.app.styleSheet()
         self.addCleanup(self.app.setStyleSheet, old_style)
@@ -1710,6 +1710,19 @@ class CategoryTransferUiTests(unittest.TestCase):
              patch.object(MainWindow, "_install_messagebox_i18n"):
             window = MainWindow()
         self.addCleanup(window.deleteLater)
+        return window
+
+    def test_sidebar_keeps_product_name_when_localizing_category_labels(self):
+        window = self._sidebar_window()
+        label = QLabel("Category", window)
+        for lang, expected in (("ru", "Категория"), ("en", "Category"), ("ru", "Категория")):
+            window._ui_lang = lang
+            window._apply_widget_text_translation()
+            self.assertEqual(expected, label.text())
+            self.assertEqual("Wiki Category Tool", window.brand_title.text())
+
+    def test_sidebar_groups_transfer_pages_and_preserves_the_sync_page(self):
+        window = self._sidebar_window()
         window.tabs.clear()
         for index in range(11):
             window.tabs.addTab(QWidget(), str(index))
